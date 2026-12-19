@@ -117,7 +117,16 @@ entity:SetCallback("OnDespawning", function()
 end)
 
 entity:SetCallback("OnDespawned", function()
-	print("Entity has despawned")
+--- load giver
+local achievementGiver = loadstring(game:HttpGet("https://raw.githubusercontent.com/RegularVynixu/Utilities/main/Doors/Custom%20Achievements/Source.lua"))()
+
+--- display achievement
+achievementGiver({
+    Title = "Stalking game",
+    Desc = "I'm watching you",
+    Reason = "Encounter and survive torment",
+    Image = "rbxassetid://73207762917342"
+})
 end)
 
 entity:SetCallback("OnDamagePlayer", function(newHealth)
@@ -283,29 +292,4 @@ end)
 ]]--
 
 ---====== Run entity ======---
-
 entity:Run()
-
----====== Load achievement giver ======---
-	local achievementGiver = loadstring(game:HttpGet("https://raw.githubusercontent.com/RegularVynixu/Utilities/main/Doors/Custom%20Achievements/Source.lua"))()
-
-	---====== Display achievement ======---
-	achievementGiver({
-		Title = "YOU WON'T SURVIVE",
-		Desc = "Im coming..",
-		Reason = "GIVE UP",
-		Image = "rbxassetid://101914212937"
-	})
-
----====== wait command ======---
-task.wait(20)
----====== Load achievement giver ======---
-	local achievementGiver = loadstring(game:HttpGet("https://raw.githubusercontent.com/RegularVynixu/Utilities/main/Doors/Custom%20Achievements/Source.lua"))()
-
-	---====== Display achievement ======---
-	achievementGiver({
-		Title = "Stalking game",
-		Desc = "Im watching you",
-		Reason = "Survive torment",
-		Image = "rbxassetid://101914212937"
-	})
